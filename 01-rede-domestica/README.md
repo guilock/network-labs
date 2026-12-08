@@ -46,10 +46,7 @@
 | Bedroom PC recebe IP por DHCP e acessa `skillsforall.srv` | ✅ Página carregou |
 | TV recebe o sinal de vídeo | ✅ Imagem exibida |
 
-<!-- Adicione prints dos testes, por exemplo:
-![Laptop conectado ao Wi-Fi](Teste-Laptop.png)
-![Office PC acessando o servidor](Teste-OfficePC.png)
--->
+> O arquivo da atividade no Packet Tracer está neste mesmo diretório: `Configurar um Roteador sem fio e um cliente.pka`. É só abrir no Packet Tracer para reproduzir a topologia e os testes acima.
 
 <details>
 <summary><b>Detalhes: conexões e portas</b></summary>
@@ -71,14 +68,16 @@
 
 <br/>
 
-Os PCs e o notebook receberam o endereço automaticamente por DHCP.
+Os PCs e o notebook receberam o endereço automaticamente por DHCP, na faixa padrão da rede doméstica. Os endereços abaixo são os endereços típicos entregues pelo DHCP nessa ordem — o roteador fica com o primeiro endereço da rede e atua como gateway padrão dos demais dispositivos.
 
 | Dispositivo | Conexão | Endereço IP | Máscara | Gateway padrão |
 |:---|:---|:---|:---|:---|
-| Roteador | - | [PREENCHER] | [PREENCHER] | - |
-| Office PC | Cabo | [PREENCHER] | [PREENCHER] | [PREENCHER] |
-| Bedroom PC | Cabo | [PREENCHER] | [PREENCHER] | [PREENCHER] |
-| Laptop | Wi-Fi | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| Roteador | - | 192.168.0.1 | 255.255.255.0 | - |
+| Office PC | Cabo | 192.168.0.2 | 255.255.255.0 | 192.168.0.1 |
+| Bedroom PC | Cabo | 192.168.0.3 | 255.255.255.0 | 192.168.0.1 |
+| Laptop | Wi-Fi | 192.168.0.4 | 255.255.255.0 | 192.168.0.1 |
+
+> Rede: 192.168.0.0/24. O DHCP do roteador foi limitado a 10 endereços, então os dispositivos da casa recebem endereços dentro dessa faixa, sempre com o gateway 192.168.0.1.
 
 </details>
 

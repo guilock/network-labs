@@ -45,7 +45,8 @@ network-labs/
 └── 01-rede-domestica/
     ├── README.md
     ├── enunciado-da-atividade.md
-    └── Topologia-Fisica.png
+    ├── Topologia-Fisica.png
+    └── Configurar um Roteador sem fio e um cliente.pka
 ```
  
 > Os textos originais e os arquivos de atividade do curso são material da Cisco e não são publicados aqui. As explicações, os prints e as conclusões são minhas.
