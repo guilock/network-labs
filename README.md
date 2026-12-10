@@ -4,7 +4,7 @@
 **Laboratórios de redes, documentados passo a passo.**
  
 [![Packet Tracer](https://img.shields.io/badge/Cisco%20Packet%20Tracer-0D1117?style=for-the-badge&logo=cisco&logoColor=7CFF9B)](https://www.netacad.com/)
-[![Labs](https://img.shields.io/badge/LABS-1-0D1117?style=for-the-badge&logoColor=7CFF9B&labelColor=173D26&color=0D1117)](#-laboratórios)
+[![Labs](https://img.shields.io/badge/LABS-2-0D1117?style=for-the-badge&logoColor=7CFF9B&labelColor=173D26&color=0D1117)](#-laboratórios)
 [![Status](https://img.shields.io/badge/STATUS-EM%20ANDAMENTO-0D1117?style=for-the-badge&labelColor=173D26&color=0D1117)](#-laboratórios)
  
 </div>
@@ -23,6 +23,7 @@ Meu objetivo é registrar não só o que funcionou, mas **o que eu fiz, o que ap
 | # | Laboratório | Ferramenta | Conceitos praticados | Status |
 |:-:|:---|:---|:---|:-:|
 | 01 | [Rede doméstica com roteador sem fio](01-rede-domestica/) | Packet Tracer | Cabeamento, DHCP, gateway padrão, Wi-Fi (SSID e WPA2) | ✅ Concluído |
+| 02 | [NAT em um roteador sem fio](02-nat-roteador-sem-fio/) | Packet Tracer | NAT/PAT, IP público x privado, DHCP, gateway padrão, DNS | ✅ Concluído |
  
 > Novos laboratórios entram nesta tabela conforme eu for concluindo.
  
@@ -42,11 +43,20 @@ Estrutura do repositório:
 ```bash
 network-labs/
 ├── README.md
-└── 01-rede-domestica/
+├── 01-rede-domestica/
+│   ├── README.md
+│   ├── enunciado-da-atividade.md
+│   ├── Topologia-Fisica.png
+│   └── Configurar um Roteador sem fio e um cliente.pka
+└── 02-nat-roteador-sem-fio/
     ├── README.md
     ├── enunciado-da-atividade.md
-    ├── Topologia-Fisica.png
-    └── Configurar um Roteador sem fio e um cliente.pka
+    ├── 01-status-roteador.png
+    ├── 02-ipconfig-pc0.png
+    ├── 03-pdu-complexa.png
+    ├── 04-simulacao.png
+    ├── 05-resultado.png
+    └── Examinando o NAT em um roteador sem fio.pka
 ```
  
 > Os textos originais e os arquivos de atividade do curso são material da Cisco e não são publicados aqui. As explicações, os prints e as conclusões são minhas.
