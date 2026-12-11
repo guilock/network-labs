@@ -1,15 +1,5 @@
 ![network-labs — Laboratórios de redes · Cisco Packet Tracer](banner.png)
 
-<div align="center">
-# `network-labs`
- 
-**Laboratórios de redes, documentados passo a passo.**
- 
-[![Packet Tracer](https://img.shields.io/badge/Cisco%20Packet%20Tracer-0D1117?style=for-the-badge&logo=cisco&logoColor=7CFF9B)](https://www.netacad.com/)
-[![Labs](https://img.shields.io/badge/LABS-2-0D1117?style=for-the-badge&logoColor=7CFF9B&labelColor=173D26&color=0D1117)](#-laboratórios)
-[![Status](https://img.shields.io/badge/STATUS-EM%20ANDAMENTO-0D1117?style=for-the-badge&labelColor=173D26&color=0D1117)](#-laboratórios)
- 
-</div>
 ---
  
 ## `01` / SOBRE
