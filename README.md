@@ -1,4 +1,4 @@
-![Guilock — Redes · Linux · Segurança da Informação](banner.png)
+![network-labs — Laboratórios de redes · Cisco Packet Tracer](banner.png)
 
 <div align="center">
 # `network-labs`
