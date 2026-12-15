@@ -1,75 +1,75 @@
-# Enunciado da atividade (resumo)
+# Activity brief (summary)
 
-> Resumo, em minhas palavras, do que a atividade pedia. O texto original faz parte do material da Cisco Networking Academy e não está reproduzido aqui.
+> Summary, in my own words, of what the activity asked for. The original text is part of the Cisco Networking Academy material and is not reproduced here.
 
-[← Voltar para o resumo do lab](README.md)
+[← Back to the lab summary](README.md)
 
 ---
 
-## Sobre a atividade
+## About the activity
 
 | | |
 |:---|:---|
-| **Curso** | Conceitos básicos de redes, Cisco Networking Academy |
-| **Módulo** | 12, gateways para outras redes (NAT) |
-| **Ferramenta** | Cisco Packet Tracer |
-| **Nível** | Atividade guiada: o roteador e a nuvem já estão na topologia; o aluno adiciona os PCs, configura o DHCP e examina o tráfego |
-| **Entrega** | Tráfego HTTP do PC0 até o servidor, com a tradução NAT observada nos cabeçalhos dos pacotes |
+| **Course** | Networking basics, Cisco Networking Academy |
+| **Module** | 12, gateways to other networks (NAT) |
+| **Tool** | Cisco Packet Tracer |
+| **Level** | Guided activity: the router and the cloud are already in the topology; the student adds the PCs, configures DHCP and examines the traffic |
+| **Deliverable** | HTTP traffic from PC0 to the server, with the NAT translation observed in the packet headers |
 
-## Cenário
+## Scenario
 
-Uma rede local com 4 PCs precisa acessar um servidor na internet. Os PCs só têm endereços privados, que não podem cruzar a internet — então o roteador sem fio precisa traduzir esses endereços (NAT) na saída para a rede externa.
+A local network with 4 PCs needs to reach a server on the internet. The PCs only have private addresses, which cannot cross the internet — so the wireless router has to translate those addresses (NAT) on the way out to the external network.
 
-## Objetivos
+## Objectives
 
-1. Examinar a configuração do NAT em um roteador sem fio.
-2. Configurar 4 PCs para que se conectem a um roteador sem fio com DHCP.
-3. Examinar o tráfego que cruza a rede usando NAT.
-
----
-
-## O que a atividade pedia
-
-### Parte 1 · Examinar a configuração para acessar a rede externa
-- [ ] Adicionar 1 PC e conectá-lo ao roteador sem fio com um cabo direto.
-- [ ] Configurar o PC para receber IP por DHCP e anotar o endereço do gateway padrão.
-- [ ] Acessar a página de configuração do roteador pelo navegador, usando o IP do gateway.
-- [ ] Ver o endereço IP da conexão com a internet, atribuído pelo ISP.
-- [ ] Responder: esse endereço é público ou privado? **Resposta: público.**
-
-### Parte 2 · Examinar as configurações da rede local
-- [ ] Ver as informações da rede local (Local Network) na página do roteador.
-- [ ] Ver as informações do servidor DHCP e a faixa de endereços que ele pode atribuir.
-- [ ] Responder: esses endereços são públicos ou privados? **Resposta: privados.**
-
-### Parte 3 · Conectar 3 PCs ao roteador sem fio
-- [ ] Adicionar mais 3 PCs e conectá-los ao roteador com cabos diretos.
-- [ ] Configurar cada PC para receber IP por DHCP.
-- [ ] Verificar a configuração IP de cada dispositivo com `ipconfig /all`.
-- [ ] Lembrar: esses dispositivos recebem um endereço privado, e endereços privados não conseguem cruzar a internet — por isso a tradução NAT precisa acontecer.
-
-### Parte 4 · Visualizar a tradução NAT no roteador sem fio
-- [ ] Entrar no modo de simulação e filtrar os eventos para mostrar só TCP e HTTP.
-- [ ] Criar uma PDU complexa: HTTP, do PC0 para o servidor `ciscolearn.nat.com`, porta de origem 1000, periódica a cada 120 segundos.
-- [ ] Rodar a simulação e observar o fluxo do tráfego.
-
-### Parte 5 · Visualizar as informações de cabeçalho dos pacotes
-- [ ] Examinar os cabeçalhos dos pacotes entre o PC e o servidor web.
-- [ ] Comparar os detalhes da PDU de entrada (inbound) e de saída (outbound) e observar a alteração no endereço IP de origem.
-- [ ] Clicar em Check Results para verificar o trabalho.
+1. Examine the NAT configuration on a wireless router.
+2. Configure 4 PCs to connect to a wireless router with DHCP.
+3. Examine the traffic crossing the network using NAT.
 
 ---
 
-## Habilidades cobradas
+## What the activity asked for
 
-- NAT: o que é, por que existe e como traduz endereços privados em públicos
-- Diferença entre endereço IP público e privado
-- DHCP e gateway padrão
-- DNS (o servidor usado pelo PC para resolver nomes)
-- Leitura de cabeçalhos de pacotes (IP de origem e destino)
-- Criação de PDU complexa e uso do modo de simulação do Packet Tracer
-- Teste de conectividade até um servidor externo
+### Part 1 · Examine the configuration for reaching the external network
+- [ ] Add 1 PC and connect it to the wireless router with a straight-through cable.
+- [ ] Configure the PC to receive an IP via DHCP and note the default gateway address.
+- [ ] Open the router's configuration page in the browser, using the gateway IP.
+- [ ] See the IP address of the internet connection, assigned by the ISP.
+- [ ] Answer: is that address public or private? **Answer: public.**
 
-## Resultado esperado
+### Part 2 · Examine the local network settings
+- [ ] See the local network information (Local Network) on the router's page.
+- [ ] See the DHCP server information and the range of addresses it can assign.
+- [ ] Answer: are those addresses public or private? **Answer: private.**
 
-Tráfego HTTP do PC0 até o servidor `ciscolearn.nat.com` com sucesso, com a tradução NAT observada no roteador: o IP de origem privado é trocado pelo endereço público na saída. O que eu fiz e aprendi nesta atividade está no [resumo do lab](README.md).
+### Part 3 · Connect 3 PCs to the wireless router
+- [ ] Add 3 more PCs and connect them to the router with straight-through cables.
+- [ ] Configure each PC to receive an IP via DHCP.
+- [ ] Check each device's IP configuration with `ipconfig /all`.
+- [ ] Remember: these devices receive a private address, and private addresses cannot cross the internet — that's why the NAT translation has to happen.
+
+### Part 4 · View the NAT translation on the wireless router
+- [ ] Enter simulation mode and filter the events to show only TCP and HTTP.
+- [ ] Create a complex PDU: HTTP, from PC0 to the `ciscolearn.nat.com` server, source port 1000, periodic every 120 seconds.
+- [ ] Run the simulation and watch the traffic flow.
+
+### Part 5 · View the packet header information
+- [ ] Examine the packet headers between the PC and the web server.
+- [ ] Compare the inbound and outbound PDU details and observe the change in the source IP address.
+- [ ] Click Check Results to verify the work.
+
+---
+
+## Skills covered
+
+- NAT: what it is, why it exists and how it translates private addresses into public ones
+- Difference between public and private IP addresses
+- DHCP and default gateway
+- DNS (the server used by the PC to resolve names)
+- Reading packet headers (source and destination IP)
+- Creating a complex PDU and using Packet Tracer's simulation mode
+- Connectivity testing to an external server
+
+## Expected result
+
+HTTP traffic from PC0 to the `ciscolearn.nat.com` server succeeding, with the NAT translation observed at the router: the private source IP is swapped for the public address on the way out. What I did and learned in this activity is in the [lab summary](README.md).

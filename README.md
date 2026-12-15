@@ -1,37 +1,37 @@
-![network-labs — Laboratórios de redes · Cisco Packet Tracer](banner.png)
+![network-labs — Networking labs · Cisco Packet Tracer](banner.png)
 
 ---
- 
-## `01` / SOBRE
- 
-Este repositório reúne os laboratórios práticos que faço enquanto estudo redes. A maioria parte de atividades do curso de **conceitos básicos de redes** da Cisco Networking Academy, feitas no **Cisco Packet Tracer**.
- 
-Meu objetivo é registrar não só o que funcionou, mas **o que eu fiz, o que aprendi e onde errei**, de um jeito que qualquer pessoa consiga ler rápido.
- 
+
+## `01` / ABOUT
+
+This repository collects the hands-on labs I do while studying networking. Most of them come from activities in the Cisco Networking Academy **networking basics** course, done in **Cisco Packet Tracer**.
+
+My goal is to record not just what worked, but **what I did, what I learned and where I went wrong**, in a way anyone can read quickly.
+
 ---
- 
-## `02` / LABORATÓRIOS
- 
-| # | Laboratório | Ferramenta | Conceitos praticados | Status |
+
+## `02` / LABS
+
+| # | Lab | Tool | Concepts practiced | Status |
 |:-:|:---|:---|:---|:-:|
-| 01 | [Rede doméstica com roteador sem fio](01-rede-domestica/) | Packet Tracer | Cabeamento, DHCP, gateway padrão, Wi-Fi (SSID e WPA2) | ✅ Concluído |
-| 02 | [NAT em um roteador sem fio](02-nat-roteador-sem-fio/) | Packet Tracer | NAT/PAT, IP público x privado, DHCP, gateway padrão, DNS | ✅ Concluído |
- 
-> Novos laboratórios entram nesta tabela conforme eu for concluindo.
- 
+| 01 | [Home network with a wireless router](01-rede-domestica/) | Packet Tracer | Cabling, DHCP, default gateway, Wi-Fi (SSID and WPA2) | ✅ Completed |
+| 02 | [NAT on a wireless router](02-nat-roteador-sem-fio/) | Packet Tracer | NAT/PAT, public vs. private IP, DHCP, default gateway, DNS | ✅ Completed |
+
+> New labs are added to this table as I finish them.
+
 ---
- 
-## `03` / COMO CADA LAB É DOCUMENTADO
- 
-Cada laboratório fica em uma pasta própria, com dois arquivos principais:
- 
-| Arquivo | O que tem |
+
+## `03` / HOW EACH LAB IS DOCUMENTED
+
+Each lab lives in its own folder, with two main files:
+
+| File | What's in it |
 |:---|:---|
-| `README.md` | Resumo rápido, topologia, o que eu fiz, o que aprendi e os problemas encontrados |
-| `enunciado-da-atividade.md` | Resumo, com minhas palavras, do que a atividade pedia e do nível dela |
- 
-Estrutura do repositório:
- 
+| `README.md` | Quick summary, topology, what I did, what I learned and the problems I ran into |
+| `enunciado-da-atividade.md` | Summary, in my own words, of what the activity asked for and its level |
+
+Repository structure:
+
 ```bash
 network-labs/
 ├── README.md
@@ -50,18 +50,18 @@ network-labs/
     ├── 05-resultado.png
     └── Examinando o NAT em um roteador sem fio.pka
 ```
- 
-> Os textos originais e os arquivos de atividade do curso são material da Cisco e não são publicados aqui. As explicações, os prints e as conclusões são minhas.
- 
+
+> The course's original texts and activity files are Cisco material and are not published here. The explanations, screenshots and conclusions are mine.
+
 ---
- 
-## `04` / SOBRE MIM
- 
-Estou construindo minha carreira na área de redes e segurança, estudando na prática e documentando tudo. Veja mais no [meu perfil](https://github.com/Guilock).
- 
+
+## `04` / ABOUT ME
+
+I'm building my career in networking and security, studying hands-on and documenting everything. See more on [my profile](https://github.com/Guilock).
+
 <div align="center">
 ```bash
 $ echo "BUILD · TEST · LEARN · DOCUMENT"
 ```
- 
+
 </div>

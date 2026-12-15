@@ -1,91 +1,91 @@
-# Lab 02 · NAT em um roteador sem fio
+# Lab 02 · NAT on a wireless router
 
-> Quatro PCs com endereços privados atrás de um roteador sem fio, acessando um servidor na internet: o NAT traduz o endereço privado de origem para o endereço público do roteador na saída — e faz o caminho inverso na volta.
+> Four PCs with private addresses behind a wireless router, reaching a server on the internet: NAT translates the private source address into the router's public address on the way out — and does the reverse on the way back.
 
-**Origem:** atividade do curso de conceitos básicos de redes da Cisco Networking Academy (módulo 12, gateways para outras redes). A documentação e as explicações abaixo foram escritas por mim.
-**Ferramenta:** Cisco Packet Tracer
-**Data:** 10/12/2026
-**Quer ver o que a atividade pedia?** Leia o [enunciado resumido](enunciado-da-atividade.md).
+**Origin:** activity from the Cisco Networking Academy networking basics course (module 12, gateways to other networks). The documentation and explanations below were written by me.
+**Tool:** Cisco Packet Tracer
+**Date:** Dec 10, 2026
+**Want to see what the activity asked for?** Read the [activity brief](enunciado-da-atividade.md).
 
 ---
 
-## Resumo rápido
+## Quick summary
 
 | | |
 |:---|:---|
-| **Objetivo** | Entender na prática como o NAT permite que vários PCs com IPs privados acessem a internet usando um único IP público |
-| **O que eu fiz** | Conectei 4 PCs ao roteador sem fio com DHCP, conferi os endereços recebidos e acompanhei um pacote HTTP até o servidor `ciscolearn.nat.com` no modo de simulação, comparando o IP de origem antes e depois do roteador |
-| **Conceitos praticados** | NAT/PAT, IP público x privado, DHCP, gateway padrão, DNS, cabeçalhos de pacotes (IP de origem e destino), PDU complexa, modo de simulação |
-| **Resultado** | Atividade concluída em 20:57 — "Congratulations! You completed the activity." O tráfego HTTP do PC0 até o servidor foi marcado como Successful |
+| **Goal** | Understand in practice how NAT lets several PCs with private IPs reach the internet using a single public IP |
+| **What I did** | Connected 4 PCs to the wireless router with DHCP, checked the addresses they received and followed an HTTP packet to the `ciscolearn.nat.com` server in simulation mode, comparing the source IP before and after the router |
+| **Concepts practiced** | NAT/PAT, public vs. private IP, DHCP, default gateway, DNS, packet headers (source and destination IP), complex PDU, simulation mode |
+| **Result** | Activity completed at 20:57 — "Congratulations! You completed the activity." The HTTP traffic from PC0 to the server was marked Successful |
 
-## Topologia
+## Topology
 
-![Topologia no modo de simulação: 4 PCs ligados ao roteador sem fio, que se liga à nuvem (ISP) e ao servidor ciscolearn.nat.com](04-simulacao.png)
+![Topology in simulation mode: 4 PCs connected to the wireless router, which connects to the cloud (ISP) and to the ciscolearn.nat.com server](04-simulacao.png)
 
-- **PC0, PC1, PC2 e PC3** ligados ao roteador sem fio por cabo Ethernet.
-- **Wireless Router** ligado à nuvem (o ISP) e, através dela, ao servidor web **ciscolearn.nat.com** (209.165.200.228).
+- **PC0, PC1, PC2 and PC3** connected to the wireless router over Ethernet cables.
+- **Wireless Router** connected to the cloud (the ISP) and, through it, to the **ciscolearn.nat.com** web server (209.165.200.228).
 
 ---
 
-## O que eu fiz
+## What I did
 
-1. **Conectei o PC0 ao roteador e ativei o DHCP.** O PC recebeu o endereço **192.168.1.100**, máscara 255.255.255.0, gateway padrão **192.168.1.1** e DNS **209.165.200.226** — conferido com `ipconfig /all`.
+1. **Connected PC0 to the router and enabled DHCP.** The PC received the address **192.168.1.100**, mask 255.255.255.0, default gateway **192.168.1.1** and DNS **209.165.200.226** — checked with `ipconfig /all`.
 
-   ![ipconfig /all no PC0: IPv4 192.168.1.100, gateway 192.168.1.1, servidor DHCP 192.168.1.1 e DNS 209.165.200.226](02-ipconfig-pc0.png)
+   ![ipconfig /all on PC0: IPv4 192.168.1.100, gateway 192.168.1.1, DHCP server 192.168.1.1 and DNS 209.165.200.226](02-ipconfig-pc0.png)
 
-2. **Acessei a página do roteador** (`http://192.168.1.1`, com as credenciais padrão do laboratório) e conferi a aba **Status**: rede local 192.168.1.1/24, servidor DHCP ativado, com pool de **192.168.1.100 a 192.168.1.149**. Respondi às perguntas da atividade: o endereço da porta Internet, atribuído pelo ISP, é **público**; os endereços da rede local são **privados**.
+2. **Opened the router's page** (`http://192.168.1.1`, with the lab's default credentials) and checked the **Status** tab: local network 192.168.1.1/24, DHCP server enabled, with a pool from **192.168.1.100 to 192.168.1.149**. I answered the activity's questions: the Internet port address, assigned by the ISP, is **public**; the local network addresses are **private**.
 
-   ![Página Status do roteador: IP 192.168.1.1, DHCP ativado, pool de 192.168.1.100 a 192.168.1.149](01-status-roteador.png)
+   ![Router Status page: IP 192.168.1.1, DHCP enabled, pool from 192.168.1.100 to 192.168.1.149](01-status-roteador.png)
 
-3. **Conectei mais 3 PCs (PC1, PC2 e PC3)** ao roteador, todos configurados para receber IP por DHCP.
+3. **Connected 3 more PCs (PC1, PC2 and PC3)** to the router, all set to receive an IP via DHCP.
 
-4. **Criei uma PDU complexa no modo de simulação:** HTTP, do PC0 para o servidor `ciscolearn.nat.com` (209.165.200.228), porta de origem 1000, porta de destino 80, periódica a cada 120 segundos. Filtrei os eventos para mostrar só TCP e HTTP.
+4. **Created a complex PDU in simulation mode:** HTTP, from PC0 to the `ciscolearn.nat.com` server (209.165.200.228), source port 1000, destination port 80, periodic every 120 seconds. I filtered the events to show only TCP and HTTP.
 
-   ![Criação da PDU complexa: HTTP, destino 209.165.200.228, porta de origem 1000, periódica a cada 120 s](03-pdu-complexa.png)
+   ![Complex PDU creation: HTTP, destination 209.165.200.228, source port 1000, periodic every 120 s](03-pdu-complexa.png)
 
-5. **Acompanhei o tráfego e examinei os cabeçalhos.** Na lista de eventos, o pacote sai do PC0, passa pelo roteador, atravessa a nuvem e chega ao servidor — e a resposta volta pelo mesmo caminho. Comparando os detalhes da PDU de entrada (inbound) e de saída (outbound) no roteador, o **IP de origem muda**: dentro da rede local é o privado 192.168.1.100; depois do roteador, é o endereço público atribuído pelo ISP. É a tradução NAT acontecendo.
+5. **Followed the traffic and examined the headers.** In the event list, the packet leaves PC0, passes through the router, crosses the cloud and reaches the server — and the reply comes back along the same path. Comparing the inbound and outbound PDU details at the router, the **source IP changes**: inside the local network it is the private 192.168.1.100; after the router, it is the public address assigned by the ISP. That is NAT translation happening.
 
-   ![Resultado da atividade concluída no Packet Tracer](05-resultado.png)
+   ![Result of the completed activity in Packet Tracer](05-resultado.png)
 
-> As credenciais usadas no laboratório não estão publicadas aqui de propósito. Em um equipamento real, a senha padrão deve ser trocada logo na instalação, porque ela é conhecida publicamente.
+> The credentials used in the lab are deliberately not published here. On real equipment, the default password must be changed right at installation, because it is publicly known.
 
-### Resultado dos testes
+### Test results
 
-| Teste | Resultado |
+| Test | Result |
 |:---|:---|
-| PC0 recebe IP por DHCP (192.168.1.100) | ✅ Endereço, gateway e DNS corretos |
-| PC0 acessa a página do roteador (192.168.1.1) | ✅ Status e DHCP conferidos |
-| PC1, PC2 e PC3 recebem IP por DHCP | ✅ Conectados ao roteador |
-| PDU HTTP do PC0 até `ciscolearn.nat.com` | ✅ Successful (TCP) |
-| Tradução NAT observada no cabeçalho do pacote | ✅ IP de origem muda no roteador |
-| Atividade concluída | ✅ "Congratulations! You completed the activity." (20:57) |
+| PC0 gets an IP via DHCP (192.168.1.100) | ✅ Address, gateway and DNS correct |
+| PC0 opens the router's page (192.168.1.1) | ✅ Status and DHCP checked |
+| PC1, PC2 and PC3 get IPs via DHCP | ✅ Connected to the router |
+| HTTP PDU from PC0 to `ciscolearn.nat.com` | ✅ Successful (TCP) |
+| NAT translation observed in the packet header | ✅ Source IP changes at the router |
+| Activity completed | ✅ "Congratulations! You completed the activity." (20:57) |
 
-> O arquivo da atividade no Packet Tracer está neste mesmo diretório: `Examinando o NAT em um roteador sem fio.pka`. É só abrir no Packet Tracer para reproduzir a topologia e os testes acima.
+> The Packet Tracer activity file is in this same directory: `Examinando o NAT em um roteador sem fio.pka`. Just open it in Packet Tracer to reproduce the topology and the tests above.
 
 <details>
-<summary><b>Detalhes: endereçamento IP</b></summary>
+<summary><b>Details: IP addressing</b></summary>
 
 <br/>
 
-| Dispositivo | Endereço IP | Máscara | Gateway padrão | Observação |
+| Device | IP address | Subnet mask | Default gateway | Note |
 |:---|:---|:---|:---|:---|
-| Roteador (rede local) | 192.168.1.1 | 255.255.255.0 | - | DHCP ativado, pool 192.168.1.100–192.168.1.149 |
-| PC0 | 192.168.1.100 | 255.255.255.0 | 192.168.1.1 | Recebido por DHCP; DNS 209.165.200.226 |
-| PC1, PC2 e PC3 | Pool DHCP (192.168.1.100–149) | 255.255.255.0 | 192.168.1.1 | Recebido por DHCP |
-| ciscolearn.nat.com | 209.165.200.228 | - | - | Servidor web de destino |
+| Router (local network) | 192.168.1.1 | 255.255.255.0 | - | DHCP enabled, pool 192.168.1.100–192.168.1.149 |
+| PC0 | 192.168.1.100 | 255.255.255.0 | 192.168.1.1 | Received via DHCP; DNS 209.165.200.226 |
+| PC1, PC2 and PC3 | DHCP pool (192.168.1.100–149) | 255.255.255.0 | 192.168.1.1 | Received via DHCP |
+| ciscolearn.nat.com | 209.165.200.228 | - | - | Destination web server |
 
-> Rede local: 192.168.1.0/24 (endereços privados). O endereço público é o da porta Internet do roteador, atribuído pelo ISP — ele é o único que aparece na internet em nome de toda a rede local.
+> Local network: 192.168.1.0/24 (private addresses). The public address is the router's Internet port address, assigned by the ISP — it is the only one that shows up on the internet on behalf of the whole local network.
 
 </details>
 
 <details>
-<summary><b>O que eu aprendi</b></summary>
+<summary><b>What I learned</b></summary>
 
 <br/>
 
-- **Endereço privado não cruza a internet.** A rede 192.168.1.0/24 só existe dentro da LAN. Sem NAT, o pacote do PC0 chegaria à internet com um endereço de origem que nenhum roteador de fora sabe como devolver — a resposta nunca voltaria.
-- **O roteador é o gateway e o tradutor.** Todo o tráfego para fora passa por ele, e é ele quem troca o IP privado de origem pelo IP público na saída (e desfaz a troca na resposta). É por isso que uma casa inteira navega com um único IP público.
-- **DHCP e NAT trabalham juntos.** O roteador entrega os IPs privados para os PCs e traduz na saída — o PC só precisa do gateway e do DNS para "estar na internet".
-- **O modo de simulação mostra a tradução acontecendo.** Comparar a PDU de entrada (inbound) com a de saída (outbound) no roteador deixa visível a troca do endereço de origem — é o ponto central da atividade.
+- **A private address doesn't cross the internet.** The 192.168.1.0/24 network only exists inside the LAN. Without NAT, PC0's packet would reach the internet with a source address that no outside router knows how to reply to — the answer would never come back.
+- **The router is both gateway and translator.** All outbound traffic passes through it, and it swaps the private source IP for the public one on the way out (and undoes the swap on the reply). That's why a whole house browses with a single public IP.
+- **DHCP and NAT work together.** The router hands the private IPs to the PCs and translates on the way out — the PC only needs the gateway and DNS to "be on the internet".
+- **Simulation mode shows the translation happening.** Comparing the inbound PDU with the outbound PDU at the router makes the source address swap visible — that's the core point of the activity.
 
 </details>

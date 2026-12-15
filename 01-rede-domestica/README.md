@@ -1,99 +1,99 @@
-# Lab 01 · Rede doméstica com roteador sem fio
+# Lab 01 · Home network with a wireless router
 
-> Montagem e configuração de uma rede residencial no Cisco Packet Tracer: cabeamento coaxial e Ethernet, roteador Wi-Fi com DHCP e WPA2, e testes de conectividade até a "Internet".
+> Building and configuring a home network in Cisco Packet Tracer: coaxial and Ethernet cabling, a Wi-Fi router with DHCP and WPA2, and connectivity tests all the way to the "Internet".
 
-**Origem:** atividade do curso de conceitos básicos de redes da Cisco Networking Academy (módulo 4.5). A documentação e as explicações abaixo foram escritas por mim.
-**Ferramenta:** Cisco Packet Tracer
-**Quer ver o que a atividade pedia?** Leia o [enunciado resumido](enunciado-da-atividade.md).
+**Origin:** activity from the Cisco Networking Academy networking basics course (module 4.5). The documentation and explanations below were written by me.
+**Tool:** Cisco Packet Tracer
+**Want to see what the activity asked for?** Read the [activity brief](enunciado-da-atividade.md).
 
 ---
 
-## Resumo rápido
+## Quick summary
 
 | | |
 |:---|:---|
-| **Objetivo** | Levar a internet de uma operadora de TV a cabo para uma casa, com 2 PCs cabeados, 1 notebook via Wi-Fi e uma TV |
-| **O que eu fiz** | Conectei os dispositivos, configurei o roteador sem fio e testei o acesso de cada equipamento |
-| **Conceitos praticados** | Cabo coaxial e Ethernet, DHCP, gateway padrão, WLAN (SSID), WPA2, boas práticas de senha |
-| **Resultado** | Os 2 PCs e o notebook acessaram o servidor de testes, e a TV recebeu o sinal de vídeo |
+| **Goal** | Bring internet from a cable TV provider into a house, with 2 wired PCs, 1 laptop over Wi-Fi and a TV |
+| **What I did** | Connected the devices, configured the wireless router and tested access from each device |
+| **Concepts practiced** | Coaxial and Ethernet cables, DHCP, default gateway, WLAN (SSID), WPA2, password best practices |
+| **Result** | Both PCs and the laptop reached the test server, and the TV received the video signal |
 
-## Topologia
+## Topology
 
-![Topologia física da casa no Packet Tracer](Topologia-Fisica.png)
+![Physical topology of the house in Packet Tracer](Topologia-Fisica.png)
 
-<!-- Se quiser, adicione também o print da visão Logical do Packet Tracer:
-![Topologia lógica](Topologia-Logica.png)
+<!-- If you want, also add the screenshot of the Packet Tracer Logical view:
+![Logical topology](Topologia-Logica.png)
 -->
 
 ---
 
-## O que eu fiz
+## What I did
 
-1. **Conectei os dispositivos.** O cabo coaxial da operadora passa por um splitter que separa internet e TV. A internet vai para o cable modem, que se liga ao roteador por cabo Ethernet. Os dois PCs foram ligados ao roteador por cabo de rede.
-2. **Configurei o roteador.** Acessei a interface web pelo navegador, limitei o DHCP a 10 usuários e troquei a senha de administrador padrão.
-3. **Criei a rede Wi-Fi.** Ativei o rádio de 2,4 GHz, troquei o nome da rede (SSID) e protegi com WPA2 Personal.
-4. **Testei a conectividade.** Conectei o notebook ao Wi-Fi e abri o servidor de testes nos três equipamentos.
+1. **Connected the devices.** The provider's coaxial cable runs through a splitter that separates internet and TV. The internet goes to the cable modem, which connects to the router over an Ethernet cable. Both PCs were wired to the router with network cables.
+2. **Configured the router.** I opened the web interface in the browser, limited DHCP to 10 users and changed the default admin password.
+3. **Created the Wi-Fi network.** I enabled the 2.4 GHz radio, changed the network name (SSID) and secured it with WPA2 Personal.
+4. **Tested connectivity.** I connected the laptop to the Wi-Fi and opened the test server on all three devices.
 
-> As senhas usadas no laboratório não estão publicadas aqui de propósito. Em um equipamento real, a senha padrão deve ser trocada logo na instalação, porque ela é conhecida publicamente.
+> The passwords used in the lab are deliberately not published here. On real equipment, the default password must be changed right at installation, because it is publicly known.
 
-### Resultado dos testes
+### Test results
 
-| Teste | Resultado |
+| Test | Result |
 |:---|:---|
-| Laptop conectado ao Wi-Fi `MyHome` | ✅ Conectou ao access point |
-| Laptop acessa `skillsforall.srv` | ✅ Página carregou |
-| Office PC acessa `skillsforall.srv` | ✅ Página carregou |
-| Bedroom PC recebe IP por DHCP e acessa `skillsforall.srv` | ✅ Página carregou |
-| TV recebe o sinal de vídeo | ✅ Imagem exibida |
+| Laptop connected to the `MyHome` Wi-Fi | ✅ Connected to the access point |
+| Laptop reaches `skillsforall.srv` | ✅ Page loaded |
+| Office PC reaches `skillsforall.srv` | ✅ Page loaded |
+| Bedroom PC gets an IP via DHCP and reaches `skillsforall.srv` | ✅ Page loaded |
+| TV receives the video signal | ✅ Image displayed |
 
-> O arquivo da atividade no Packet Tracer está neste mesmo diretório: `Configurar um Roteador sem fio e um cliente.pka`. É só abrir no Packet Tracer para reproduzir a topologia e os testes acima.
+> The Packet Tracer activity file is in this same directory: `Configurar um Roteador sem fio e um cliente.pka`. Just open it in Packet Tracer to reproduce the topology and the tests above.
 
 <details>
-<summary><b>Detalhes: conexões e portas</b></summary>
+<summary><b>Details: connections and ports</b></summary>
 
 <br/>
 
-| Conexão | Tipo de cabo | Portas |
+| Connection | Cable type | Ports |
 |:---|:---|:---|
 | Splitter → Cable Modem | Coaxial | Coaxial1 → Port 0 |
 | Splitter → TV | Coaxial | Coaxial2 → Port 0 |
-| Cable Modem → Roteador | Ethernet (straight-through) | Port 1 → porta Internet |
-| Office PC → Roteador | Ethernet (straight-through) | FastEthernet0 → GigabitEthernet 1 |
-| Bedroom PC → Roteador | Ethernet (straight-through) | FastEthernet0 → GigabitEthernet 2 |
+| Cable Modem → Router | Ethernet (straight-through) | Port 1 → Internet port |
+| Office PC → Router | Ethernet (straight-through) | FastEthernet0 → GigabitEthernet 1 |
+| Bedroom PC → Router | Ethernet (straight-through) | FastEthernet0 → GigabitEthernet 2 |
 
 </details>
 
 <details>
-<summary><b>Detalhes: endereçamento IP</b></summary>
+<summary><b>Details: IP addressing</b></summary>
 
 <br/>
 
-Os PCs e o notebook receberam o endereço automaticamente por DHCP, na faixa padrão da rede doméstica. Os endereços abaixo são os endereços típicos entregues pelo DHCP nessa ordem — o roteador fica com o primeiro endereço da rede e atua como gateway padrão dos demais dispositivos.
+The PCs and the laptop received their addresses automatically via DHCP, in the home network's default range. The addresses below are the typical addresses handed out by DHCP in that order — the router takes the first address in the network and acts as the default gateway for the other devices.
 
-| Dispositivo | Conexão | Endereço IP | Máscara | Gateway padrão |
+| Device | Connection | IP address | Subnet mask | Default gateway |
 |:---|:---|:---|:---|:---|
-| Roteador | - | 192.168.0.1 | 255.255.255.0 | - |
-| Office PC | Cabo | 192.168.0.2 | 255.255.255.0 | 192.168.0.1 |
-| Bedroom PC | Cabo | 192.168.0.3 | 255.255.255.0 | 192.168.0.1 |
+| Router | - | 192.168.0.1 | 255.255.255.0 | - |
+| Office PC | Wired | 192.168.0.2 | 255.255.255.0 | 192.168.0.1 |
+| Bedroom PC | Wired | 192.168.0.3 | 255.255.255.0 | 192.168.0.1 |
 | Laptop | Wi-Fi | 192.168.0.4 | 255.255.255.0 | 192.168.0.1 |
 
-> Rede: 192.168.0.0/24. O DHCP do roteador foi limitado a 10 endereços, então os dispositivos da casa recebem endereços dentro dessa faixa, sempre com o gateway 192.168.0.1.
+> Network: 192.168.0.0/24. The router's DHCP was limited to 10 addresses, so the house devices receive addresses within that range, always with gateway 192.168.0.1.
 
 </details>
 
 ---
 
-## O que aprendi
+## What I learned
 
-- Como a internet por cabo chega até os equipamentos, e por que o splitter separa o sinal de internet do de vídeo.
-- Que o roteador doméstico reúne várias funções em um só equipamento: roteador, switch com portas para cabo e ponto de acesso Wi-Fi.
-- Como o **DHCP** entrega IP, máscara e gateway automaticamente, e o papel do **gateway padrão** para chegar a outras redes.
-- Por que a segurança do Wi-Fi e a troca de senhas padrão importam, principalmente em áreas com muitas redes por perto.
+- How cable internet reaches the devices, and why the splitter separates the internet signal from the video signal.
+- That a home router combines several functions in a single device: router, switch with wired ports, and Wi-Fi access point.
+- How **DHCP** hands out IP, mask and gateway automatically, and the role of the **default gateway** in reaching other networks.
+- Why Wi-Fi security and changing default passwords matter, especially in areas with many nearby networks.
 
-## Problemas encontrados
+## Problems I ran into
 
-Não tive problemas técnicos na configuração da rede. Os erros que apareceram no verificador da atividade foram detalhes de digitação, como uma senha escrita diferente do que o enunciado pedia. Corrigi e rodei o verificador de novo.
+I had no technical problems configuring the network. The errors flagged by the activity checker were typing details, like a password written differently from what the activity asked for. I fixed them and ran the checker again.
 
 ---
 
-<sub>Lab feito como parte do meu estudo de redes. Veja os outros laboratórios em [network-labs](../).</sub>
+<sub>Lab done as part of my networking studies. See the other labs in [network-labs](../).</sub>

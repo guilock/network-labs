@@ -1,66 +1,66 @@
-# Enunciado da atividade (resumo)
+# Activity brief (summary)
 
-> Resumo, em minhas palavras, do que a atividade pedia. O texto original faz parte do material da Cisco Networking Academy e não está reproduzido aqui.
+> Summary, in my own words, of what the activity asked for. The original text is part of the Cisco Networking Academy material and is not reproduced here.
 
-[← Voltar para o resumo do lab](README.md)
+[← Back to the lab summary](README.md)
 
 ---
 
-## Sobre a atividade
+## About the activity
 
 | | |
 |:---|:---|
-| **Curso** | Conceitos básicos de redes, Cisco Networking Academy |
-| **Módulo** | 4.5, construindo uma rede doméstica |
-| **Ferramenta** | Cisco Packet Tracer |
-| **Nível** | Introdutório: atividade guiada, com a topologia da casa já montada no simulador |
-| **Entrega** | Todos os dispositivos conectados e com acesso à "Internet" simulada |
+| **Course** | Networking basics, Cisco Networking Academy |
+| **Module** | 4.5, building a home network |
+| **Tool** | Cisco Packet Tracer |
+| **Level** | Introductory: guided activity, with the house topology already set up in the simulator |
+| **Deliverable** | All devices connected and with access to the simulated "Internet" |
 
-## Cenário
+## Scenario
 
-Uma amiga acabou de se mudar para uma casa nova e pediu ajuda para ligá-la à rede de TV a cabo. O trabalho era conectar os cabos aos equipamentos certos, configurar o roteador sem fio para entregar endereços IP automaticamente e criar uma rede Wi-Fi para a casa.
+A friend had just moved into a new house and asked for help connecting it to the cable TV network. The job was to plug the cables into the right equipment, configure the wireless router to hand out IP addresses automatically and create a Wi-Fi network for the house.
 
-## Objetivos
+## Objectives
 
-1. Conectar os dispositivos corretamente.
-2. Configurar o roteador sem fio.
-3. Configurar o endereçamento IP e testar a conectividade.
-
----
-
-## O que a atividade pedia
-
-### Parte 1 · Conectar os dispositivos
-- [ ] Ligar o serviço da operadora, que chega por cabo coaxial, ao cable modem e à TV, passando por um splitter.
-- [ ] Confirmar que a TV exibe imagem.
-- [ ] Ligar o cable modem à porta de internet do roteador com cabo Ethernet.
-- [ ] Ligar os dois PCs às portas de rede do roteador.
-
-### Parte 2 · Configurar o roteador sem fio
-- [ ] Fazer o PC receber IP por DHCP e descobrir o endereço do gateway padrão.
-- [ ] Acessar a página de configuração do roteador pelo navegador.
-- [ ] Limitar o número de endereços que o DHCP pode entregar.
-- [ ] Trocar a senha padrão de administrador.
-- [ ] Ativar a rede Wi-Fi de 2,4 GHz e trocar o nome da rede (SSID).
-- [ ] Proteger o Wi-Fi com WPA2 Personal e uma senha.
-
-### Parte 3 · Configurar o endereçamento IP e testar
-- [ ] Conectar o notebook à rede Wi-Fi criada.
-- [ ] Verificar que o notebook recebeu IP e acessa o servidor de testes.
-- [ ] Verificar que o PC do escritório acessa o servidor de testes.
-- [ ] Configurar o PC do quarto para usar DHCP e testar o acesso.
+1. Connect the devices correctly.
+2. Configure the wireless router.
+3. Configure IP addressing and test connectivity.
 
 ---
 
-## Habilidades cobradas
+## What the activity asked for
 
-- Identificação dos tipos de cabo (coaxial e Ethernet) e das portas de cada equipamento
-- Configuração de um roteador doméstico por interface web
-- DHCP e gateway padrão
-- Configuração e segurança básica de Wi-Fi (SSID e WPA2)
-- Troca de credenciais padrão
-- Teste de conectividade em dispositivos com fio e sem fio
+### Part 1 · Connect the devices
+- [ ] Connect the provider service, which arrives over a coaxial cable, to the cable modem and the TV, through a splitter.
+- [ ] Confirm that the TV displays an image.
+- [ ] Connect the cable modem to the router's internet port with an Ethernet cable.
+- [ ] Connect both PCs to the router's network ports.
 
-## Resultado esperado
+### Part 2 · Configure the wireless router
+- [ ] Have the PC get an IP via DHCP and find the default gateway address.
+- [ ] Open the router's configuration page in the browser.
+- [ ] Limit the number of addresses DHCP can hand out.
+- [ ] Change the default admin password.
+- [ ] Enable the 2.4 GHz Wi-Fi network and change the network name (SSID).
+- [ ] Secure the Wi-Fi with WPA2 Personal and a password.
 
-Todos os dispositivos da casa conectados à rede e com acesso à "Internet" simulada. O que eu fiz e aprendi nesta atividade está no [resumo do lab](README.md).
+### Part 3 · Configure IP addressing and test
+- [ ] Connect the laptop to the Wi-Fi network created.
+- [ ] Verify that the laptop received an IP and reaches the test server.
+- [ ] Verify that the office PC reaches the test server.
+- [ ] Set the bedroom PC to use DHCP and test access.
+
+---
+
+## Skills covered
+
+- Identifying cable types (coaxial and Ethernet) and each device's ports
+- Configuring a home router through its web interface
+- DHCP and default gateway
+- Basic Wi-Fi configuration and security (SSID and WPA2)
+- Changing default credentials
+- Connectivity testing on wired and wireless devices
+
+## Expected result
+
+All the house devices connected to the network and with access to the simulated "Internet". What I did and learned in this activity is in the [lab summary](README.md).
