@@ -34,7 +34,7 @@
 3. **Created the Wi-Fi network.** I enabled the 2.4 GHz radio, changed the network name (SSID) and secured it with WPA2 Personal.
 4. **Tested connectivity.** I connected the laptop to the Wi-Fi and opened the test server on all three devices.
 
-> The passwords used in the lab are deliberately not published here. On real equipment, the default password must be changed right at installation, because it is publicly known.
+> The passwords used in the lab are deliberately not published here. On real equipment I change the default password at installation — it is publicly known.
 
 ### Test results
 
@@ -46,7 +46,7 @@
 | Bedroom PC gets an IP via DHCP and reaches `skillsforall.srv` | ✅ Page loaded |
 | TV receives the video signal | ✅ Image displayed |
 
-> The Packet Tracer activity file is in this same directory: `Configurar um Roteador sem fio e um cliente.pka`. Just open it in Packet Tracer to reproduce the topology and the tests above.
+> The Packet Tracer activity file is in this same directory: `Configurar um Roteador sem fio e um cliente.pka` — the topology and the tests above come straight from it.
 
 <details>
 <summary><b>Details: connections and ports</b></summary>
@@ -83,7 +83,7 @@ The PCs and the laptop received their addresses automatically via DHCP, in the h
 
 ---
 
-## What I learned
+## Working notes
 
 - How cable internet reaches the devices, and why the splitter separates the internet signal from the video signal.
 - That a home router combines several functions in a single device: router, switch with wired ports, and Wi-Fi access point.
@@ -96,4 +96,4 @@ I had no technical problems configuring the network. The errors flagged by the a
 
 ---
 
-<sub>Lab done as part of my networking studies. See the other labs in [network-labs](../).</sub>
+<sub>From my networking bench — the other labs are in [network-labs](../).</sub>

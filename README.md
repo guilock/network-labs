@@ -4,9 +4,9 @@
 
 ## `01` / ABOUT
 
-This repository collects the hands-on labs I do while studying networking. Most of them come from activities in the Cisco Networking Academy **networking basics** course, done in **Cisco Packet Tracer**.
+This repository is the working record of my networking labs — most of them Cisco Networking Academy **networking basics** activities, run in **Cisco Packet Tracer**.
 
-My goal is to record not just what worked, but **what I did, what I learned and where I went wrong**, in a way anyone can read quickly.
+Each lab is documented the way I worked it: what I built, the checks I ran, and where I went wrong. Case notes from my own bench, not course material.
 
 ---
 
@@ -27,7 +27,7 @@ Each lab lives in its own folder, with two main files:
 
 | File | What's in it |
 |:---|:---|
-| `README.md` | Quick summary, topology, what I did, what I learned and the problems I ran into |
+| `README.md` | Quick summary, topology, what I did, the checks I ran and the problems I hit |
 | `enunciado-da-atividade.md` | Summary, in my own words, of what the activity asked for and its level |
 
 Repository structure:
@@ -57,11 +57,11 @@ network-labs/
 
 ## `04` / ABOUT ME
 
-I'm building my career in networking and security, studying hands-on and documenting everything. See more on [my profile](https://github.com/Guilock).
+I work in payments operations and I'm moving into networking and security. This repo is the networking side of that work — built, tested and documented by me. See more on [my profile](https://github.com/Guilock).
 
 <div align="center">
 ```bash
-$ echo "BUILD · TEST · LEARN · DOCUMENT"
+$ echo "BUILD · TEST · VERIFY · DOCUMENT"
 ```
 
 </div>

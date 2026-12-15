@@ -47,7 +47,7 @@
 
    ![Result of the completed activity in Packet Tracer](05-resultado.png)
 
-> The credentials used in the lab are deliberately not published here. On real equipment, the default password must be changed right at installation, because it is publicly known.
+> The credentials used in the lab are deliberately not published here. On real equipment I change the default password at installation — it is publicly known.
 
 ### Test results
 
@@ -60,7 +60,7 @@
 | NAT translation observed in the packet header | ✅ Source IP changes at the router |
 | Activity completed | ✅ "Congratulations! You completed the activity." (20:57) |
 
-> The Packet Tracer activity file is in this same directory: `Examinando o NAT em um roteador sem fio.pka`. Just open it in Packet Tracer to reproduce the topology and the tests above.
+> The Packet Tracer activity file is in this same directory: `Examinando o NAT em um roteador sem fio.pka` — the topology and the tests above come straight from it.
 
 <details>
 <summary><b>Details: IP addressing</b></summary>
@@ -79,7 +79,7 @@
 </details>
 
 <details>
-<summary><b>What I learned</b></summary>
+<summary><b>Working notes</b></summary>
 
 <br/>
 
