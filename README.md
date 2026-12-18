@@ -57,11 +57,8 @@ network-labs/
 
 ## `04` / ABOUT ME
 
-I work in payments operations and I'm moving into networking and security. This repo is the networking side of that work — built, tested and documented by me. See more on [my profile](https://github.com/Guilock).
+I work in payments operations and I'm moving into networking and security. This repo is the networking side of that work — built, tested and documented by me. See more on [my profile](https://github.com/guilock).
 
-<div align="center">
 ```bash
 $ echo "BUILD · TEST · VERIFY · DOCUMENT"
 ```
-
-</div>
