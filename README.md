@@ -16,6 +16,8 @@ Each lab is documented the way I worked it: what I built, the checks I ran, and 
 |:-:|:---|:---|:---|:-:|
 | 01 | [Home network with a wireless router](01-rede-domestica/) | Packet Tracer | Cabling, DHCP, default gateway, Wi-Fi (SSID and WPA2) | ✅ Completed |
 | 02 | [NAT on a wireless router](02-nat-roteador-sem-fio/) | Packet Tracer | NAT/PAT, public vs. private IP, DHCP, default gateway, DNS | ✅ Completed |
+| 03 | [Identify MAC and IP Addresses](03-identify-mac-and-ip-addresses/) | Packet Tracer | MAC vs. IPv4 addressing, the ARP process, default gateway, PDU inspection in Simulation Mode | ✅ Completed |
+| — | [Module 13 exam — Packet Tracer summary](module-13-exam-packet-tracer/) | Packet Tracer | Two-router topology, per-interface addressing, /30 point-to-point links | ✅ Completed |
 
 > New labs are added to this table as I finish them.
 
@@ -40,7 +42,7 @@ network-labs/
 │   ├── enunciado-da-atividade.md
 │   ├── Topologia-Fisica.png
 │   └── Configurar um Roteador sem fio e um cliente.pka
-└── 02-nat-roteador-sem-fio/
+├── 02-nat-roteador-sem-fio/
     ├── README.md
     ├── enunciado-da-atividade.md
     ├── 01-status-roteador.png
@@ -49,6 +51,16 @@ network-labs/
     ├── 04-simulacao.png
     ├── 05-resultado.png
     └── Examinando o NAT em um roteador sem fio.pka
+├── 03-identify-mac-and-ip-addresses/
+│   ├── README.md
+│   └── images/
+│       ├── 01-pdu-info-echo-reply-at-remote-host.png
+│       ├── 02-outbound-pdu-details-80211-frame.png
+│       └── 03-simulation-mode-lab-topology.png
+└── module-13-exam-packet-tracer/
+    ├── README.md
+    └── images/
+        └── 01-exam-topology-two-routers.png
 ```
 
 > The course's original texts and activity files are Cisco material and are not published here. The explanations, screenshots and conclusions are mine.
