@@ -1,38 +1,38 @@
-![network-labs — Networking labs · Cisco Packet Tracer](banner.png)
+![network-labs — Labs de redes · Cisco Packet Tracer](banner.png)
 
 ---
 
-## `01` / ABOUT
+## `01` / SOBRE
 
-This repository is the working record of my networking labs — most of them Cisco Networking Academy **networking basics** activities, run in **Cisco Packet Tracer**.
+Este repositório é o registro de trabalho dos meus labs de redes — a maioria, atividades de **fundamentos de redes** da Cisco Networking Academy, executadas no **Cisco Packet Tracer**.
 
-Each lab is documented the way I worked it: what I built, the checks I ran, and where I went wrong. Case notes from my own bench, not course material.
+Cada lab é documentado do jeito que eu trabalhei nele: o que eu construí, as verificações que eu fiz e onde eu errei. Notas de caso da minha própria bancada, não material de curso.
 
 ---
 
 ## `02` / LABS
 
-| # | Lab | Tool | Concepts practiced | Status |
+| # | Lab | Ferramenta | Conceitos praticados | Status |
 |:-:|:---|:---|:---|:-:|
-| 01 | [Home network with a wireless router](01-rede-domestica/) | Packet Tracer | Cabling, DHCP, default gateway, Wi-Fi (SSID and WPA2) | ✅ Completed |
-| 02 | [NAT on a wireless router](02-nat-roteador-sem-fio/) | Packet Tracer | NAT/PAT, public vs. private IP, DHCP, default gateway, DNS | ✅ Completed |
-| 03 | [Identify MAC and IP Addresses](03-identify-mac-and-ip-addresses/) | Packet Tracer | MAC vs. IPv4 addressing, the ARP process, default gateway, PDU inspection in Simulation Mode | ✅ Completed |
-| — | [Module 13 exam — Packet Tracer summary](module-13-exam-packet-tracer/) | Packet Tracer | Two-router topology, per-interface addressing, /30 point-to-point links | ✅ Completed |
+| 01 | [Rede doméstica com roteador sem fio](01-rede-domestica/) | Packet Tracer | Cabeamento, DHCP, gateway padrão, Wi-Fi (SSID e WPA2) | ✅ Concluído |
+| 02 | [NAT em um roteador sem fio](02-nat-roteador-sem-fio/) | Packet Tracer | NAT/PAT, IP público vs. privado, DHCP, gateway padrão, DNS | ✅ Concluído |
+| 03 | [Identificar endereços MAC e IP](03-identify-mac-and-ip-addresses/) | Packet Tracer | Endereçamento MAC vs. IPv4, o processo ARP, gateway padrão, inspeção de PDU no Modo de Simulação | ✅ Concluído |
+| — | [Prova do módulo 13 — resumo no Packet Tracer](module-13-exam-packet-tracer/) | Packet Tracer | Topologia com dois roteadores, endereçamento por interface, enlaces ponto a ponto /30 | ✅ Concluído |
 
-> New labs are added to this table as I finish them.
+> Novos labs entram nesta tabela conforme eu os concluo.
 
 ---
 
-## `03` / HOW EACH LAB IS DOCUMENTED
+## `03` / COMO CADA LAB É DOCUMENTADO
 
-Each lab lives in its own folder, with two main files:
+Cada lab fica na própria pasta, com dois arquivos principais:
 
-| File | What's in it |
+| Arquivo | O que tem |
 |:---|:---|
-| `README.md` | Quick summary, topology, what I did, the checks I ran and the problems I hit |
-| `enunciado-da-atividade.md` | Summary, in my own words, of what the activity asked for and its level |
+| `README.md` | Resumo rápido, topologia, o que eu fiz, as verificações e os problemas que encontrei |
+| `enunciado-da-atividade.md` | Resumo, nas minhas palavras, do que a atividade pedia e do nível dela |
 
-Repository structure:
+Estrutura do repositório:
 
 ```bash
 network-labs/
@@ -63,14 +63,14 @@ network-labs/
         └── 01-exam-topology-two-routers.png
 ```
 
-> The course's original texts and activity files are Cisco material and are not published here. The explanations, screenshots and conclusions are mine.
+> Os textos originais e os arquivos de atividade do curso são material da Cisco e não são publicados aqui. As explicações, os prints e as conclusões são meus.
 
 ---
 
-## `04` / ABOUT ME
+## `04` / SOBRE MIM
 
-I work in payments operations and I'm moving into networking and security. This repo is the networking side of that work — built, tested and documented by me. See more on [my profile](https://github.com/guilock).
+Trabalho com operação de pagamentos e estou migrando para redes e segurança. Este repositório é o lado de redes desse trabalho — construído, testado e documentado por mim. Veja mais no [meu perfil](https://github.com/guilock).
 
 ```bash
-$ echo "BUILD · TEST · VERIFY · DOCUMENT"
+$ echo "CONSTRUIR · TESTAR · VERIFICAR · DOCUMENTAR"
 ```
