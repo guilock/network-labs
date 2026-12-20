@@ -24,7 +24,9 @@ Two routed segments with an intermediate switch between the routers — addressi
 
 ## Screenshot
 
-- `images/01-exam-topology-two-routers.png` — final topology with R2's interface table open, captured at the end of the activity (2026-12-18).
+Final topology with R2's interface table open, captured at the end of the activity (2026-12-18):
+
+![Final Module 13 exam topology with two routers and R2 interface table](images/01-exam-topology-two-routers.png)
 
 ## Note
 

@@ -88,6 +88,20 @@ Echo reply path:
 
 ## Screenshots
 
-- `images/01-pdu-info-echo-reply-at-remote-host.png` — PDU Information at 10.10.10.2: inbound ICMP echo request (Type 8, from 172.16.31.3) and the outbound echo reply (Type 0, back to 172.16.31.3) side by side in the OSI Model tab.
-- `images/02-outbound-pdu-details-80211-frame.png` — Outbound PDU Details on the wireless hop: 802.11 frame addresses and the IPv4 header (src 10.10.10.2, dst 172.16.31.3, TTL 128, protocol ICMP).
-- `images/03-simulation-mode-lab-topology.png` — the lab topology in Simulation Mode while capturing PDUs hop by hop.
+### PDU Information at 10.10.10.2 (ICMP Echo Request & Reply)
+
+Inbound ICMP echo request (Type 8, from `172.16.31.3`) and outbound echo reply (Type 0, back to `172.16.31.3`) side by side in the OSI Model tab:
+
+![PDU Information at 10.10.10.2 showing inbound ICMP echo request and outbound echo reply](images/01-pdu-info-echo-reply-at-remote-host.png)
+
+### Outbound PDU Details on the wireless hop (802.11 frame)
+
+802.11 frame addresses and IPv4 header (src `10.10.10.2`, dst `172.16.31.3`, TTL 128, protocol ICMP):
+
+![Outbound PDU Details on the wireless hop showing 802.11 frame and IPv4 header](images/02-outbound-pdu-details-80211-frame.png)
+
+### Lab topology in Simulation Mode
+
+Capturing PDUs hop by hop across both LANs:
+
+![Lab topology in Simulation Mode while capturing PDUs hop by hop](images/03-simulation-mode-lab-topology.png)
